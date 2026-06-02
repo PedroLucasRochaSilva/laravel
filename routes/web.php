@@ -13,10 +13,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', "App\Http\Controllers\PrincipalController@principal")->name('site.principal');
+Route::get('/sobrenos', "App\Http\Controllers\SobrenosController@sobrenos")->name('site.sobrenos');
+Route::get('/contato', "App\Http\Controllers\ContatoController@contato")->name('site.contato');
+Route::get('/login', "App\Http\Controllers\LoginController@login")->name('site.login');
+
+Route::prefix('app')->group(function () {
+    Route::get('/clientes', function (){return 'clientes';})->name('site.clientes');
+    Route::get('/fornecedores', "App\Http\Controllers\FornecedoresController@index")->name('site.fornecedores');
+    Route::get('/produtos', function (){return 'produtos';})->name('site.produtos');
 });
 
-Auth::routes();
+Route::fallback(function () {
+    echo 'A rota acessada não existe. <a href="' . route('site.principal') . '">Clique aqui</a> para ir para a página inicial.';
+});
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
