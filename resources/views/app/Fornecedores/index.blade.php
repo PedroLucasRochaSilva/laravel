@@ -10,10 +10,16 @@
 
 
 @isset($fornecedores)
-    fornecedores:{{ $fornecedores[0]['nome'] }} -
-    {{ $fornecedores[0]['status'] }} <br>
-    CNPJ:{{ $fornecedores[1]['cnpj'] ?? 'Dado não informado' }} <br>
-    Telefone: ({{ $fornecedores[1]['ddd'] ?? '' }}) {{ $fornecedores[1]['telefone'] ?? 'Dado não informado' }}
-    @switch($fornecedores[1]['ddd'])
-    @endswitch
+@for($i = 0; isset($fornecedores[$i]); $i++)
+    fornecedores:{{ $fornecedores[$i]['nome'] }} 
+    <br>
+    Status:{{ $fornecedores[$i]['status'] }} 
+    <br>
+    CNPJ:{{ $fornecedores[$i]['cnpj'] ?? 'Dado não informado' }} 
+    <br>
+    Telefone: ({{ $fornecedores[$i]['ddd'] ?? '' }}) {{ $fornecedores[$i]['telefone'] ?? 'Dado não informado' }}
+    <hr>
+    @endfor
+   
 @endisset
+
