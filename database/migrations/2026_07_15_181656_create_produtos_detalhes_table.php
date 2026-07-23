@@ -15,7 +15,13 @@ class CreateProdutosDetalhesTable extends Migration
     {
         Schema::create('produtos_detalhes', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('produto_id')->constrained('produtos');
+            $table->float('comprimento', 8, 2);
+            $table->float('largura', 8, 2);
+            $table->float('altura', 8, 2);
             $table->timestamps();
+
+            $table->unique('produto_id');
         });
     }
 

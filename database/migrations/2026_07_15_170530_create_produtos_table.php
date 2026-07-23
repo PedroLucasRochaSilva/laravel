@@ -17,7 +17,7 @@ class CreateProdutosTable extends Migration
             $table->id();
             $table->string('nome', 150);
             $table->text('descricao')->nullable();
-            $table->decimal('preco', 10, 2)->default(0.00);
+            $table->decimal('peso', 10, 2)->default(0.00);
             $table->integer('quantidade')->default(0);
             $table->boolean('ativo')->default(true);
             $table->timestamps();
