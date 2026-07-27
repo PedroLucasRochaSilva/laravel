@@ -25,8 +25,9 @@ class CreateUnidadesTable extends Migration
             $table->foreignId('unidade_id')->after('id')->constrained('unidades');
         });
 
-        Schema::table('produtos_detalhes', function (Blueprint $table) {
-        
+        Schema::table('produto_detalhes', function (Blueprint $table) {
+
+
             $table->foreignId('unidade_id')->after('id')->constrained('unidades');
         });
     }
@@ -38,6 +39,17 @@ class CreateUnidadesTable extends Migration
      */
     public function down()
     {
+
+        Schema::table('produto_detalhes', function (Blueprint $table) {
+            $table->dropForeign(['unidade_id']);
+            $table->dropColumn('unidade_id');
+        });
+
+        Schema::table('produtos', function (Blueprint $table) {
+            $table->dropForeign(['unidade_id']);
+            $table->dropColumn('unidade_id');
+        });
+
         Schema::dropIfExists('unidades');
     }
 }

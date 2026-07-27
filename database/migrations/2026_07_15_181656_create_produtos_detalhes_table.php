@@ -13,7 +13,7 @@ class CreateProdutosDetalhesTable extends Migration
      */
     public function up()
     {
-        Schema::create('produtos_detalhes', function (Blueprint $table) {
+        Schema::create('produto_detalhes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('produto_id')->constrained('produtos');
             $table->float('comprimento', 8, 2);
@@ -32,6 +32,6 @@ class CreateProdutosDetalhesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('produtos_detalhes');
+        Schema::dropIfExists('produto_detalhes');
     }
 }
