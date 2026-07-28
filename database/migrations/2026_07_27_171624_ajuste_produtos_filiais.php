@@ -23,10 +23,18 @@ class AjusteProdutosFiliais extends Migration
         $table->id();
         $table->foreignId('produto_id')->constrained('produtos');
         $table->foreignId('filial_id')->constrained('filiais');
-        $table->decimal('preco_venda', 8, 2);
+        $table->double('preco_venda', 8, 2);
         $table->integer('estoque_minimo');
         $table->integer('estoque_maximo');
         $table->timestamps();
+
+
+        });
+
+        Schema::table('produtos', function (Blueprint $table) {
+            $table->dropColumn('preco_venda');
+            $table->dropColumn('estoque_minimo');
+            $table->dropColumn('estoque_maximo');
         });
     }
 
@@ -38,10 +46,9 @@ class AjusteProdutosFiliais extends Migration
     public function down()
     {
         Schema::table('produtos', function (Blueprint $table) {
-            $table->decimal('preco_venda', 8, 2)->default(0.00);
-            $table->integer('estoque_minimo')->default(0);
-            $table->integer('estoque_maximo')->default(0);
-
+            $table->double('preco_venda', 8, 2);
+            $table->integer('estoque_minimo');
+            $table->integer('estoque_maximo');
 
         });
 
