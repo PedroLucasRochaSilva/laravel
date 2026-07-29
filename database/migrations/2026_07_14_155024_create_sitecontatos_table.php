@@ -18,7 +18,7 @@ class CreateSitecontatosTable extends Migration
             $table->string('nome', 100);
             $table->string('telefone', 20);
             $table->string('email', 255);
-            $table->string('motivo', 50);
+            $table->integer('motivo', 50);
             $table->text('mensagem');
             $table->timestamps();
         });
